@@ -129,15 +129,15 @@ DOBOT_6Axis-ROS2_V4 是 Dobot 公司基于 TCP/IP 协议开发的 ROS 软件开�
 #### **1. Gazebo 安装**  
 - 安装命令：  
   ```bash
-  sudo apt install ros-humble-gazebo-*
+  sudo apt install ros-humble-ros-gz-sim ros-humble-gz-ros2-control
   ```
 - 环境变量配置：  
   ```bash
-  echo "source /usr/share/gazebo/setup.bash" >> ~/.bashrc
+  echo "source /usr/share/gz/setup.bash" >> ~/.bashrc
   ```
 - 测试运行：  
   ```bash
-  ros2 launch gazebo_ros gazebo.launch.py
+  ros2 launch ros_gz_sim gz_sim.launch.py
   ```
 
 #### **2. MoveIt 安装**  

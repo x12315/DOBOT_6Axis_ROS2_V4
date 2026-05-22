@@ -129,15 +129,15 @@ DOBOT_6Axis-ROS2_V4 is a ROS Software Development Kit (SDK) developed by Dobot b
 #### **1. Gazebo Installation**  
 - Installation command:  
   ```bash
-  sudo apt install ros-humble-gazebo-*
+  sudo apt install ros-humble-ros-gz-sim ros-humble-gz-ros2-control
   ```
 - Environment variable configuration:  
   ```bash
-  echo "source /usr/share/gazebo/setup.bash" >> ~/.bashrc
+  echo "source /usr/share/gz/setup.bash" >> ~/.bashrc
   ```
 - Test run:  
   ```bash
-  ros2 launch gazebo_ros gazebo.launch.py
+  ros2 launch ros_gz_sim gz_sim.launch.py
   ```
 
 #### **2. MoveIt Installation**  

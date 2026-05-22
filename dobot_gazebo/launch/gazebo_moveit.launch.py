@@ -36,8 +36,8 @@ def generate_launch_description():
     urdf_name = f"{name}_robot.xacro"
     gazebo = IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([os.path.join(
-                    get_package_share_directory('gazebo_ros'), 'launch'), '/gazebo.launch.py']),
-                launch_arguments={}.items(),
+                    get_package_share_directory('ros_gz_sim'), 'launch'), '/gz_sim.launch.py']),
+                launch_arguments={'gz_args': '-r empty.sdf'}.items(),
              )
     cra_description_path = os.path.join(
         get_package_share_directory(package_name))
@@ -58,9 +58,9 @@ def generate_launch_description():
         parameters=[robot_description]
     )
 
-    spawn_entity = Node(package='gazebo_ros', executable='spawn_entity.py',
+    spawn_entity = Node(package='ros_gz_sim', executable='create',
                         arguments=['-topic', 'robot_description',
-                                   '-entity', robot_name_in_model],
+                                   '-name', robot_name_in_model],
                         output='screen')
     
     # # 关节状态发布器
